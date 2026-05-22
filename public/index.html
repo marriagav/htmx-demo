@@ -11,10 +11,10 @@
 </head>
 
 <body>
-	<button hx-post="/pages/todos" hx-swap="outerHTML">
+	<button hx-post="/pages/todos" hx-swap="none">
 		Create TODO
 	</button>
-
+	<div hx-get="/pages/todos" hx-swap="innerHTML" hx-trigger="click from:button" />
 </body>
 
 </html>

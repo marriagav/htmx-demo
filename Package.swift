@@ -12,21 +12,23 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/hummingbird-project/hummingbird.git", from: "2.0.0"),
         .package(url: "https://github.com/apple/swift-configuration.git", from: "1.0.0", traits: [.defaults, "CommandLineArguments"]),
+        .package(url: "https://github.com/hummingbird-community/hummingbird-elementary.git", from: "0.5.1"),
+        .package(url: "https://github.com/elementary-swift/elementary-htmx", from: "0.5.1"),
     ],
     targets: [
         .executableTarget(name: "App",
-            dependencies: [
-                .product(name: "Configuration", package: "swift-configuration"),
-                .product(name: "Hummingbird", package: "hummingbird"),
-            ],
-            path: "Sources/App"
-        ),
+                          dependencies: [
+                              .product(name: "Configuration", package: "swift-configuration"),
+                              .product(name: "Hummingbird", package: "hummingbird"),
+                              .product(name: "HummingbirdElementary", package: "hummingbird-elementary"),
+                              .product(name: "ElementaryHTMX", package: "elementary-htmx"),
+                          ],
+                          path: "Sources/App"),
         .testTarget(name: "AppTests",
-            dependencies: [
-                .byName(name: "App"),
-                .product(name: "HummingbirdTesting", package: "hummingbird")
-            ],
-            path: "Tests/AppTests"
-        )
+                    dependencies: [
+                        .byName(name: "App"),
+                        .product(name: "HummingbirdTesting", package: "hummingbird"),
+                    ],
+                    path: "Tests/AppTests"),
     ]
 )

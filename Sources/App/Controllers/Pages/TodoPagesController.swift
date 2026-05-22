@@ -1,4 +1,6 @@
+import Foundation
 import Hummingbird
+import HummingbirdElementary
 
 struct TodoPagesController: RouteController {
     let todoService: TodoService
@@ -11,11 +13,17 @@ struct TodoPagesController: RouteController {
         let routes = RouteCollection(context: AppRequestContext.self)
         return routes
             .get("/") { _, _ in
-                "Hello!"
+                let todos = await todoService.getTodos()
+                return HTMLResponse {
+                    ItemList(todos: todos)
+                }
             }
             .post("/") { _, _ in
                 await todoService.pushTodo(.init(id: "test", description: "my test todo"))
-                return "Ok"
+                let todos = await todoService.getTodos()
+                return HTMLResponse {
+                    ItemList(todos: todos)
+                }
             }
     }
 }

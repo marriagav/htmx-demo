@@ -33,6 +33,7 @@ func buildRouter() throws -> Router<AppRequestContext> {
     router.addMiddleware {
         // logging middleware
         LogRequestsMiddleware(.info)
+        FileMiddleware(searchForIndexHtml: true)
     }
 
     let routes = RouteCollection(context: AppRequestContext.self)
@@ -40,10 +41,6 @@ func buildRouter() throws -> Router<AppRequestContext> {
     routes.addRouteController(PagesController(services: services))
 
     router.addRoutes(routes)
-
-    router.addMiddleware {
-        FileMiddleware(searchForIndexHtml: true)
-    }
 
     return router
 }

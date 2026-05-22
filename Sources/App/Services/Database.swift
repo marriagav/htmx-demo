@@ -1,10 +1,9 @@
 import Foundation
 
-@MainActor
-public final class Database {
+actor Database {
     var todos = [Todo]()
 
-    public func pushTodo(_ todo: Todo) {
+    func pushTodo(_ todo: Todo) {
         todos.append(todo)
     }
 }
